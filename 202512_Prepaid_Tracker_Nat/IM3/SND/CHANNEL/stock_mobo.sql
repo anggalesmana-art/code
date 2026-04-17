@@ -51,7 +51,7 @@ select timestamp(`datetime`) completion_date, channel, organization_type, transa
 	, region, area, sales_area, cluster, additional_territory
 	, organization_id, msisdn, b_msisdn, product_name, voucher_type, bill_number voucher_sn
 	, cast(main_price as numeric) main_price, cast(amount_debit as numeric) amount_debit
-	, timestamp(current_datetime('+7')) ppn_dttm, transaction_id, date(`datetime`) dt_id
+	, timestamp(current_datetime('+7')) ppn_dttm, transaction_id, date(`datetime`) dt_id, brand
 from `data-dtp-prd-aa1a.stg`.ifrs_prepaid_salmo y
 where  date(`datetime`) = vdt_id and process_id = timestamp(vdt_id + interval 1 day) 
     and lower(transaction_type) in ('vouchercardinjection','bulk voucher card injection')
